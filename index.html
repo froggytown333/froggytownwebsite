@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <title>Welcome to FroggyTown! :]</title>
+    <style>
+.cursor-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-image: url("images/djfrog_cutout.PNG");
+  background-size: contain;
+  background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-trail {
+      display: none;
+    }
+  }
+</style>
+    <style>
+        body {
+      font-family: Karmatic Arcade, Arcade Normal; 
+      background-image: url("images/background.PNG");
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Welcome to the Froggy Town Website !</h1>
+    <h2 style="text-align: center;">Here you will find access to my</h2>
+<br>
+</br>
+<br>
+</br>
+<table>
+    <style>
+        table, td {
+            font-size: 20px;
+            width: 100%;
+            margin: 0 auto;
+            table-layout: fixed;
+            text-align: center;
+            background-color: #f9c805; 
+            border: 2px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+</style>
+    <tr>
+        <td><a href="frogfolios.html">Frog-Folios</a></td>
+        <td><a href="events.html">Froggy Events</a></td>
+        <td><a href="https://www.etsy.com/shop/FroggyTownShop">Froggy Town Shop</a></td>
+        <td><a href="https://www.instagram.com/froggytown/">Froggy Media</a></td>
+
+</tr>
+</table>
+<br>
+</br>
+<br>
+</br>
+<br>
+</br>
+<br>
+</br>
+<br>
+</br>
+<p style="font-size: 32px; text-align: center;">Wowzers So Cool !</p>
+<br>
+</br>
+<p style="text-align: center;">
+  <img src="images/froggytown.png" alt="He Will Devour The Souls of the Elite" width="800" height="auto">
+</p>
+<br>
+</br>
+<p>
+
+
+<script>
+  const dots = [];
+  const count = 8;
+  let targetX = 0;
+  let targetY = 0;
+
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement("div");
+    dot.className = "cursor-trail";
+    dot.style.opacity = 1 - i / count;
+    dot.style.width = dot.style.height = `${50 - i * 3}px`;
+    document.body.appendChild(dot);
+    dots.push({ element: dot, x: 0, y: 0 });
+  }
+
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "mouse") {
+      targetX = event.clientX;
+      targetY = event.clientY;
+    }
+  });
+
+  function animate() {
+    dots.forEach((dot, i) => {
+      const followX = i === 0 ? targetX : dots[i - 1].x;
+      const followY = i === 0 ? targetY : dots[i - 1].y;
+
+      dot.x += (followX - dot.x) * 0.35;
+      dot.y += (followY - dot.y) * 0.35;
+      dot.element.style.transform =
+        `translate(${dot.x}px, ${dot.y}px) translate(-50%, -50%)`;
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+</body>
+</html>
+
